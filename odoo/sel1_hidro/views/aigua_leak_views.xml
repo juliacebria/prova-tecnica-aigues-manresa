@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_aigua_leak_list" model="ir.ui.view">
+        <field name="name">aigua.leak.alert.list</field>
+        <field name="model">aigua.leak.alert</field>
+        <field name="arch" type="xml">
+            <list string="Alertes de fuita" decoration-danger="state == 'new'"
+                  decoration-muted="state == 'resolved'">
+                <header>
+                    <button name="action_detect_now" type="object"
+                            string="Detectar ara" class="btn-primary"/>
+                </header>
+                <field name="detection_date"/>
+                <field name="sensor_code"/>
+                <field name="zone_name"/>
+                <field name="night_avg"/>
+                <field name="day_avg"/>
+                <field name="ratio"/>
+                <field name="state" widget="badge"
+                       decoration-danger="state == 'new'"
+                       decoration-info="state == 'in_progress'"
+                       decoration-success="state == 'resolved'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_aigua_leak_form" model="ir.ui.view">
+        <field name="name">aigua.leak.alert.form</field>
+        <field name="model">aigua.leak.alert</field>
+        <field name="arch" type="xml">
+            <form string="Alerta de fuita">
+                <header>
+                    <button name="action_in_progress" type="object" string="Tractar"
+                            class="btn-primary" invisible="state != 'new'"/>
+                    <button name="action_resolve" type="object" string="Resoldre"
+                            invisible="state == 'resolved'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,in_progress,resolved"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="sensor_id"/>
+                        <field name="sensor_code"/>
+                        <field name="zone_name"/>
+                        <field name="responsible_id"/>
+                        <field name="detection_date"/>
+                    </group>
+                    <group string="Mesures (últims 30 dies)">
+                        <field name="night_avg"/>
+                        <field name="day_avg"/>
+                        <field name="ratio"/>
+                    </group>
+                    <group string="Seguiment">
+                        <field name="notes" placeholder="Què s'hi ha trobat l'equip de camp..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_aigua_leak" model="ir.actions.act_window">
+        <field name="name">Alertes de fuita</field>
+        <field name="res_model">aigua.leak.alert</field>
+        <field name="view_mode">graph,list,form</field>
+    </record>
+
+    <!-- Els menuitems viuen a aigua_dashboard_views.xml (es carrega l'últim,
+         quan totes les accions ja existeixen — evita referències endavant) -->
+
+</odoo>

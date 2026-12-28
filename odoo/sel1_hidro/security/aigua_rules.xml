@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Seguretat del model d'alertes en format v20 (ir.access):
+         mateix model+grup+operació amb dominis diferents es combinen amb OR,
+         per això la línia lliure de group_user ha d'estar al CSV (només hi ha
+         'r' lliure per a sensors/factures/kpis, no per a alertes). -->
+    <record id="rule_leak_alert_user" model="ir.access">
+        <field name="name">Alertes: pròpies o sense assignar</field>
+        <field name="model_id" ref="model_aigua_leak_alert"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">r</field>
+        <field name="domain">['|', ('responsible_id', '=', user.id), ('responsible_id', '=', False)]</field>
+    </record>
+
+    <record id="rule_leak_alert_manager" model="ir.access">
+        <field name="name">Alertes: gestors control total</field>
+        <field name="model_id" ref="model_aigua_leak_alert"/>
+        <field name="group_id" ref="base.group_system"/>
+        <field name="operation">crud</field>
+    </record>
+</odoo>
