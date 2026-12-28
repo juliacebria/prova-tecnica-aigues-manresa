@@ -24,7 +24,17 @@ Integració de dades legacy (esquema PostgreSQL `aigua`) amb Odoo 20 Community:
 
 Les consultes: `psql "host=100.64.182.69 dbname=odoov20ce user=prova" -f sql/01_qualitat.sql`
 
-## 3. Decisions clau
+## 3. El mòdul: `sel1_hidro` (Tasca B)
+
+- **Nom tècnic**: `sel1_hidro` · **Nom visible**: "Detecció de fuites"
+- **Funcionalitat triada**: **a) Detecció de fuites** — un cron diari calcula el ràtio cabal nit/dia **de cada cabalímetre** (últims 30 dies, lectures netes) i genera alertes amb seguiment d'estat (Nova → En tractament → Resolta) i responsable assignat. Al posar-se en marxa va detectar 2 fuites reals (FL-0007, FL-0019).
+- **Per què aquesta opció**: la consulta Q3 a nivell de zona no detecta fuites localitzades (la mitjana les dilueix); a nivell de sensor sí. Vigilar per sensor té valor de negoci directe.
+- **Els 2 dominis** (vistes SQL, `_auto = False` — finestres en directe sobre `aigua`, sense còpies):
+  - `aigua.sensor` — telemetria: `aigua.sensors` + `zones`
+  - `aigua.invoice` — facturació: `aigua.invoices` + `subscribers`
+- **Seguretat**: lectura per a usuaris; gestió d'alertes per a administradors (`ir.access` v20); regla de registre: cada usuari veu les seves alertes o les sense assignar.
+
+## 4. Decisions clau
 
 | Decisió | Per què |
 |---|---|
@@ -34,7 +44,7 @@ Les consultes: `psql "host=100.64.182.69 dbname=odoov20ce user=prova" -f sql/01_
 | **`ir.rule`**: usuaris veuen les seves alertes o les sense assignar; gestors tot | seguiment assignat per tècnic (patró CRM) — regla per grup + accés total per a gestors |
 | **Dashboard: 4 KPIs com a vistes SQL natives** (`aigua.kpi.*`) | reutilitzen EXACTAMENT la lògica de Q2/Q5/Q6 → el tauler i les consultes no poden desentendre's; percentatges amb `aggregator='avg'` |
 
-## 4. Resultats (revalidats amb dades reals)
+## 5. Resultats (revalidats amb dades reals)
 
 | Q | Troballa principal |
 |---|---|
@@ -45,7 +55,7 @@ Les consultes: `psql "host=100.64.182.69 dbname=odoov20ce user=prova" -f sql/01_
 | 5 No facturada | **75–93% per zona** — no creïble (sector: 15–30%): telemetria i facturació no estan conciliades; l'absolut no val, el relatiu orienta |
 | 6 Marges | marge oct **27.192 €** → nov **47.035 €** (+73%); top despeses: manteniment de bombes (60.695 €), energia (58.689 €), químics (44.333 €) |
 
-## 5. Insights per a direcció
+## 6. Insights per a direcció
 
 **1. Fuites que la mitjana amaga — i que el mòdul ha caçat** 🚨
 - *Observeu:* cap zona supera el llindar de fuita, però a nivell de sensor n'hi ha 2 clares: FL-0007 (Centre, 0,75) i FL-0019 (Muntanya, 0,74) — aigua corrent de nit quan la ciutat dorm. **El cron del mòdul les va detectar automàticament en posar-se en marxa (28/12).**
@@ -72,7 +82,7 @@ Les consultes: `psql "host=100.64.182.69 dbname=odoov20ce user=prova" -f sql/01_
 - *Importa:* no cal créixer en ingressos per millorar el resultat — governar la despesa basta.
 - *Recomanem:* manteniment predictiu de bombes i revisió de contractes energètics.
 
-### 5.1 Limitacions de la Q5 (exigides per l'enunciat)
+### 6.1 Limitacions de la Q5 (exigides per l'enunciat)
 
 El % calculat (75–93%) és físicament implausible: una operadora real en perd 15–30%. Per què:
 
@@ -83,7 +93,7 @@ El % calculat (75–93%) és físicament implausible: una operadora real en perd
 - **Usos legítims no facturats**: llavats de xarxa, bombers, proves.
 - **Què sí que val**: l'absolut no és creïble; la comparació relativa entre zones i mesos (mateix mètode per a totes) orienta prioritats.
 
-## 6. Supòsits tècnics
+## 7. Supòsits tècnics
 
 - **Duplicat exacte** = mateixa empremta (sensor_id, ts, value, unit, quality); es compten **files sobrants** (n−1) — la primera còpia és la lectura legítima.
 - **`bad` i sense `quality`** es mostren separats però tots dos són incidència (l'enunciat diu "bad o sense quality": cobrim les dues lectures).
@@ -96,7 +106,7 @@ El % calculat (75–93%) és físicament implausible: una operadora real en perd
 - **Q5 mesos complets** (oct, nov): setembre (dades des del dia 18) i desembre distorsionarien el %. Integració: X l/s × 3,6 = m³/h.
 - **Q6 manteniment sense categoria** → classificat pel tipus d'actiu; només oct-nov.
 
-## 7. Declaració d'ús d'eines d'IA
+## 8. Declaració d'ús d'eines d'IA
 
 - **IA utilitzada**: OpenCode (model GLM).
 
