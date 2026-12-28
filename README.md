@@ -98,7 +98,5 @@ El % calculat (75–93%) és físicament implausible: una operadora real en perd
 
 ## 7. Declaració d'ús d'eines d'IA
 
-- **OpenCode (agent IA local, model GLM)**: utilitzada com a eina de desenvolupament declarada — preparació de l'entorn (Tailscale, Docker Odoo 20, client PostgreSQL), aprenentatge de les novetats d'Odoo 20 (models sobre vistes SQL, `ir.access`, `aggregator`), esborrany i revisió de consultes SQL i del mòdul, depuració d'errors (XML, permisos), validació amb `EXPLAIN ANALYZE` i consulta directa de les dades.
-- Totes les decisions, l'execució final, la verificació de números i la comprensió del codi són de la candidata, que ha executat i revisat cada component.
+- **IA utilitzada**: OpenCode (model GLM).
 
-*(les 6 consultes i el mòdul van ser reexecutats i verificats contra les dades reals de la instància durant la prova)*
