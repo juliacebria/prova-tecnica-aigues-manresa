@@ -45,14 +45,9 @@
                 <filter name="status_active" string="Actius" domain="[('status', '=', 'active')]"/>
                 <filter name="status_maintenance" string="En manteniment" domain="[('status', '=', 'maintenance')]"/>
                 <filter name="status_retired" string="Retirats" domain="[('status', '=', 'retired')]"/>
-                <separator/>
                 <filter name="type_flow" string="Cabal (flow)" domain="[('type', '=', 'flow')]"/>
-                <filter name="type_smart_meter" string="Comptadors" domain="[('type', '=', 'smart_meter')]"/>
-                <separator/>
-                <group expand="0" string="Agrupar per">
+                <group>
                     <filter name="group_zone" string="Zona" context="{'group_by': 'zone_name'}"/>
-                    <filter name="group_type" string="Tipus" context="{'group_by': 'type'}"/>
-                    <filter name="group_status" string="Estat" context="{'group_by': 'status'}"/>
                 </group>
             </search>
         </field>
@@ -93,26 +88,6 @@
         </field>
     </record>
 
-    <record id="view_aigua_invoice_search" model="ir.ui.view">
-        <field name="name">aigua.invoice.search</field>
-        <field name="model">aigua.invoice</field>
-        <field name="arch" type="xml">
-            <search string="Factures legacy">
-                <field name="subscriber_code"/>
-                <field name="zone_name"/>
-                <filter name="inv_paid" string="Pagades" domain="[('status', '=', 'paid')]"/>
-                <filter name="inv_pending" string="Pendents" domain="[('status', '=', 'pending')]"/>
-                <filter name="inv_overdue" string="Impagades" domain="[('status', '=', 'overdue')]"/>
-                <separator/>
-                <group expand="0" string="Agrupar per">
-                    <filter name="group_period" string="Període" context="{'group_by': 'period'}"/>
-                    <filter name="group_zone" string="Zona" context="{'group_by': 'zone_name'}"/>
-                    <filter name="group_status" string="Estat" context="{'group_by': 'status'}"/>
-                </group>
-            </search>
-        </field>
-    </record>
-
     <record id="action_aigua_invoice" model="ir.actions.act_window">
         <field name="name">Factures legacy</field>
         <field name="res_model">aigua.invoice</field>
@@ -120,16 +95,5 @@
     </record>
 
     <!-- ══════ MENÚS: definits a aigua_dashboard_views.xml (única font) ══════ -->
-
-
-
-    <!-- ══════ MENÚ PROPI ══════ -->
-
-    <menuitem id="menu_aigua_root" name="Detecció de fuites" sequence="10"/>
-    <menuitem id="menu_aigua_sensors" name="Sensors"
-              parent="menu_aigua_root" action="action_aigua_sensor"/>
-    <menuitem id="menu_aigua_invoices" name="Factures legacy"
-              parent="menu_aigua_root" action="action_aigua_invoice"/>
-
 
 </odoo>
