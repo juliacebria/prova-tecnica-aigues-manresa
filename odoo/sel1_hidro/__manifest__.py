@@ -1,0 +1,19 @@
+{
+    'name': 'Detecció de fuites',
+    'version': '20.0.1.0.0',
+    'category': 'Custom',
+    'summary': 'Dades legacy del schema aigua exposades com a models Odoo',
+    'description': """
+Mòdul sel1_hidro:
+- Domini 1 (telemetria): aigua.sensor — vista SQL sobre aigua.sensors + zones
+- Domini 2 (facturació): aigua.invoice — vista SQL sobre aigua.invoices + subscribers
+- Seguretat: drets de lectura per usuaris
+""",
+    'depends': ['base'],
+    'data': [
+        'security/ir.access.csv',
+        'views/aigua_views.xml',
+    ],
+    'license': 'LGPL-3',
+    'installable': True,
+}

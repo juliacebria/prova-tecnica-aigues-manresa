@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_aigua_sensor_user,read sensors,aigua.sensor,base.group_user,r,
+access_aigua_invoice_user,read invoices,aigua.invoice,base.group_user,r,
