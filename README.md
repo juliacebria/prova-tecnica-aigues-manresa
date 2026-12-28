@@ -9,6 +9,7 @@ Integració de dades legacy (esquema PostgreSQL `aigua`) amb Odoo 20 Community.
 |---|---|
 | 1 Qualitat | 600 duplicats · 209 negatius · 13.228 bad · 8.656 sense qualitat (22.693 incidències); pitjors sensors: SM-0041 (142), PR-0031 (140), SM-0044 (140), SM-0063 (136), TU-0007 (135) |
 | 2 Connectivitat | mitjana del sistema **99,87%** (144.008/144.200 hores); pitjors: FL-0003 i SM-0088 (90,0%), TU-0004 (93,3%) |
+| 3 Pèrdues | cap zona supera el llindar (ràtios 0,35–0,42); **per sensor sí que n'hi ha 2**: FL-0007 (Centre, 0,75) i FL-0019 (Muntanya, 0,74) — la mitjana de zona les dilueix |
 
 ## Supòsits
 
@@ -18,3 +19,4 @@ Integració de dades legacy (esquema PostgreSQL `aigua`) amb Odoo 20 Community.
 - **Finestra temporal** ("darrers 30 dies"): acabada a l'última lectura (2026-12-16 23:00), mai des de `now()`.
 - **Connectivitat per hores distintes** (`count(DISTINCT ts)`): els duplicats de Q1 inflarien el % per sobre del 100%.
 - **Sensors `retired`** comptats amb la finestra completa: no hi ha data de baixa i FL-0006 (retired) transmet al 100%.
+- **Q3 franges**: nit = 02:00–04:59, dia = 10:00–12:59; només cabalímetres (`flow`, lps). ⚠️ Limitació trobada: la mitjana de zona amaga fuites puntuals — a nivell de sensor s'hi detecten 2 (FL-0007, FL-0019).
