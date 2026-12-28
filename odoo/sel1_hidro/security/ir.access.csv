@@ -1,7 +1,6 @@
 id,name,model_id,group_id/id,operation,domain
 access_aigua_sensor_user,read sensors,aigua.sensor,base.group_user,r,
 access_aigua_invoice_user,read invoices,aigua.invoice,base.group_user,r,
-access_aigua_leak_alert_manager,manage leak alerts,aigua.leak.alert,base.group_system,crud,
 access_aigua_kpi_connectivity_user,read kpi connectivity,aigua.kpi.connectivity,base.group_user,r,
 access_aigua_kpi_nofacturada_user,read kpi no facturada,aigua.kpi.no_facturada,base.group_user,r,
 access_aigua_kpi_margin_user,read kpi margin,aigua.kpi.margin,base.group_user,r,
