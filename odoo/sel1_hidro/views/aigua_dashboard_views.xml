@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══════ KPI 1: CONNECTIVITAT ══════ -->
+    <record id="view_kpi_connectivity_graph" model="ir.ui.view">
+        <field name="name">aigua.kpi.connectivity.graph</field>
+        <field name="model">aigua.kpi.connectivity</field>
+        <field name="arch" type="xml">
+            <graph string="% Connectivitat per zona" type="bar">
+                <field name="zone_name"/>
+                <field name="pct_connexio" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_kpi_connectivity_list" model="ir.ui.view">
+        <field name="name">aigua.kpi.connectivity.list</field>
+        <field name="model">aigua.kpi.connectivity</field>
+        <field name="arch" type="xml">
+            <list string="Connectivitat per sensor" decoration-danger="pct_connexio &lt; 95">
+                <field name="sensor_code"/>
+                <field name="zone_name"/>
+                <field name="status"/>
+                <field name="rebudes"/>
+                <field name="esperades"/>
+                <field name="pct_connexio" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_kpi_connectivity" model="ir.actions.act_window">
+        <field name="name">KPI Connectivitat</field>
+        <field name="res_model">aigua.kpi.connectivity</field>
+        <field name="view_mode">graph,list</field>
+    </record>
+
+    <!-- ══════ KPI 2: AIGUA NO FACTURADA ══════ -->
+    <record id="view_kpi_nofact_graph" model="ir.ui.view">
+        <field name="name">aigua.kpi.no_facturada.graph</field>
+        <field name="model">aigua.kpi.no_facturada</field>
+        <field name="arch" type="xml">
+            <graph string="Aigua no facturada per zona" type="bar">
+                <field name="zone_name"/>
+                <field name="subministrat_m3" type="measure"/>
+                <field name="facturat_m3" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_kpi_nofact_list" model="ir.ui.view">
+        <field name="name">aigua.kpi.no_facturada.list</field>
+        <field name="model">aigua.kpi.no_facturada</field>
+        <field name="arch" type="xml">
+            <list string="Aigua no facturada" decoration-danger="pct_no_facturada &gt; 85">
+                <field name="mes"/>
+                <field name="zone_name"/>
+                <field name="subministrat_m3"/>
+                <field name="facturat_m3"/>
+                <field name="pct_no_facturada"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_kpi_nofacturada" model="ir.actions.act_window">
+        <field name="name">KPI Aigua no facturada</field>
+        <field name="res_model">aigua.kpi.no_facturada</field>
+        <field name="view_mode">graph,list</field>
+    </record>
+
+    <!-- ══════ KPI 3: MARGE MENSUAL ══════ -->
+    <record id="view_kpi_margin_graph" model="ir.ui.view">
+        <field name="name">aigua.kpi.margin.graph</field>
+        <field name="model">aigua.kpi.margin</field>
+        <field name="arch" type="xml">
+            <graph string="Ingressos, despeses i marge" type="bar">
+                <field name="mes"/>
+                <field name="ingressos" type="measure"/>
+                <field name="despeses" type="measure"/>
+                <field name="marge" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_kpi_margin" model="ir.actions.act_window">
+        <field name="name">KPI Marge mensual</field>
+        <field name="res_model">aigua.kpi.margin</field>
+        <field name="view_mode">graph,list</field>
+    </record>
+
+    <!-- ══════ KPI 4: ALERTES DE FUITES (graph sobre el model existent) ══════ -->
+    <record id="view_aigua_leak_graph" model="ir.ui.view">
+        <field name="name">aigua.leak.alert.graph</field>
+        <field name="model">aigua.leak.alert</field>
+        <field name="arch" type="xml">
+            <graph string="Ràtio de fuita per zona" type="bar">
+                <field name="zone_name"/>
+                <field name="ratio" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ══════ MENÚ: arrel + dashboard + seccions (única font de menús) ══════ -->
+    <menuitem id="menu_aigua_root" name="Aigua (prova)" sequence="10"/>
+    <menuitem id="menu_aigua_dashboard" name="Dashboard" sequence="1"
+              parent="menu_aigua_root" action="action_kpi_connectivity"/>
+    <menuitem id="menu_aigua_dash_nofact" name="Aigua no facturada"
+              parent="menu_aigua_root" action="action_kpi_nofacturada" sequence="2"/>
+    <menuitem id="menu_aigua_dash_marge" name="Marge mensual"
+              parent="menu_aigua_root" action="action_kpi_margin" sequence="3"/>
+    <menuitem id="menu_aigua_sensors" name="Sensors" sequence="4"
+              parent="menu_aigua_root" action="action_aigua_sensor"/>
+    <menuitem id="menu_aigua_invoices" name="Factures legacy" sequence="5"
+              parent="menu_aigua_root" action="action_aigua_invoice"/>
+    <menuitem id="menu_aigua_alertes" name="Alertes de fuita" sequence="6"
+              parent="menu_aigua_root" action="action_aigua_leak"/>
+
+</odoo>
