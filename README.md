@@ -3,11 +3,11 @@
 Integració de dades legacy (esquema PostgreSQL `aigua`) amb Odoo 20 Community.
 *En desenvolupament — aquest README creix amb el projecte.*
 
-## Resultats (revalidats en directe)
+## Resultats
 
 | Q | Troballa principal |
 |---|---|
-| 1 Qualitat | 600 duplicats · 209 negatius · 13.228 bad · 8.656 sense qualitat (22.693 incidències); pitjors sensors: SM-0041, SM-0044, PR-0031, SM-0063, TU-0007 |
+| 1 Qualitat | 600 duplicats · 209 negatius · 13.228 bad · 8.656 sense qualitat (22.693 incidències); pitjors sensors: SM-0041 (142), PR-0031 (140), SM-0044 (140), SM-0063 (136), TU-0007 (135) |
 
 ## Supòsits
 
