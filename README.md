@@ -8,9 +8,13 @@ Integració de dades legacy (esquema PostgreSQL `aigua`) amb Odoo 20 Community.
 | Q | Troballa principal |
 |---|---|
 | 1 Qualitat | 600 duplicats · 209 negatius · 13.228 bad · 8.656 sense qualitat (22.693 incidències); pitjors sensors: SM-0041 (142), PR-0031 (140), SM-0044 (140), SM-0063 (136), TU-0007 (135) |
+| 2 Connectivitat | mitjana del sistema **99,87%** (144.008/144.200 hores); pitjors: FL-0003 i SM-0088 (90,0%), TU-0004 (93,3%) |
 
 ## Supòsits
 
 - **Duplicat exacte** = mateixa empremta (sensor_id, ts, value, unit, quality); es compten les **files sobrants** (n−1 per grup) — la primera còpia és la lectura legítima.
 - **`bad` i sense `quality`** es mostren separats però tots dos compten com a incidència (l'enunciat diu "bad o sense quality": cobrim les dues lectures).
-- **Lectures `suspect`** (~7%) no compten com a incidència (l'enunciat no les demana) i es mantenen als càlculs posteriors — les seves mitjanes no difereixen d'`ok` excepte en turbidesa (vegeu nota a `sql/01_qualitat.sql`).
+- **Lectures `suspect`** (~7%) no compten com a incidència (l'enunciat no les demana) i es mantenen als càlculs posteriors.
+- **Finestra temporal** ("darrers 30 dies"): acabada a l'última lectura (2026-12-16 23:00), mai des de `now()`.
+- **Connectivitat per hores distintes** (`count(DISTINCT ts)`): els duplicats de Q1 inflarien el % per sobre del 100%.
+- **Sensors `retired`** comptats amb la finestra completa: no hi ha data de baixa i FL-0006 (retired) transmet al 100%.
